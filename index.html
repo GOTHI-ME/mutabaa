@@ -27,6 +27,16 @@ html,body{margin:0;height:100%;background:#0A1F3D;overflow:hidden}
 #bar .x{background:#fff;color:#0A1F3D;padding:11px 12px}
 @media(min-width:960px){#bar{bottom:24px}}
 @media(prefers-reduced-motion:reduce){#ld img{animation:none}}
+#ios{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:none;background:#fff;color:#0A1F3D;border-radius:18px;padding:14px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:15px/1.7 "Segoe UI",Tahoma,Arial,sans-serif;direction:rtl}
+#ios.on{display:block}
+#ios .h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin-bottom:6px}
+#ios .h img{width:40px;height:40px;border-radius:10px}
+#ios ol{margin:0;padding:0 20px 0 0}
+#ios .sh{display:inline-flex;vertical-align:middle;width:22px;height:22px}
+#ios .bt{display:flex;gap:8px;margin-top:10px}
+#ios button{flex:1;min-height:44px;border:0;border-radius:12px;font:700 15px "Segoe UI",Tahoma,Arial,sans-serif;cursor:pointer}
+#ios .ok{background:#0A1F3D;color:#fff}#ios .no{background:#eef1f5;color:#0A1F3D}
+#ios.top{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
 </style>
 </head>
 <body>
@@ -36,6 +46,15 @@ html,body{margin:0;height:100%;background:#0A1F3D;overflow:hidden}
   <button id="ins" type="button">⬇ تثبيت البرنامج على هذا الجهاز</button>
   <button id="ntf" type="button">🔔 تفعيل الإشعارات</button>
   <button id="cls" type="button" class="x" aria-label="إخفاء">إخفاء</button>
+</div>
+<div id="ios" role="dialog" aria-labelledby="iosh">
+  <div class="h" id="iosh"><img src="icons/apple-180.png" alt="">تثبيت «متابعة المشروعات» على الآيفون</div>
+  <ol>
+    <li>اضغط زر المشاركة <svg class="sh" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="زر المشاركة"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> <span id="iosw">أسفل الشاشة</span></li>
+    <li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»</li>
+    <li>افتح البرنامج بعد ذلك من أيقونته لتصلك الإشعارات</li>
+  </ol>
+  <div class="bt"><button type="button" class="ok" id="iosok">فهمت</button><button type="button" class="no" id="iosno">لاحقًا</button></div>
 </div>
 <script>
 var EXEC='https://script.google.com/macros/s/AKfycbyelP0YPO8m2lDDkKEpOIbejHp24xoprgajZtkMHnyBFQUQikDj2qHhTspNPsMEJPGvOQ/exec';
@@ -70,6 +89,17 @@ window.addEventListener('message',function(ev){
   if(Notification.permission==='granted')sub();
   else if(Notification.permission==='default'){B.ntf.classList.add('on');upd();}
 });
+
+(function(){var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+if(!ios||navigator.standalone||matchMedia('(display-mode: standalone)').matches)return;
+var t=0;try{t=+localStorage.getItem('iosHide')||0;}catch(x){}if(Date.now()<t)return;
+var el=document.getElementById('ios');
+if(/CriOS|FxiOS|EdgiOS/.test(ua)){el.classList.add('top');document.getElementById('iosw').textContent='أعلى الشاشة بجوار شريط العنوان';}
+else if(/iPad/.test(ua)||!/iPhone|iPod/.test(ua))document.getElementById('iosw').textContent='أعلى الشاشة';
+function hide(d){el.classList.remove('on');try{localStorage.setItem('iosHide',String(Date.now()+d));}catch(x){}}
+document.getElementById('iosok').onclick=function(){hide(7*864e5);};
+document.getElementById('iosno').onclick=function(){hide(864e5);};
+setTimeout(function(){el.classList.add('on');},2500);})();
 </script>
 </body>
 </html>
