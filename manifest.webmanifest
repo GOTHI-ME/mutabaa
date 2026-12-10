@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "متابعة المشروعات – إدارة المتابعة والتقييم",
+  "short_name": "متابعة المشروعات",
+  "description": "متابعة المشروعات الإنشائية والتطويرية بالوحدات – الهيئة العامة للمستشفيات والمعاهد التعليمية",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0A1F3D",
+  "theme_color": "#0A1F3D",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" },
+    { "src": "icons/icon-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "maskable" }
+  ]
+}
